@@ -64,7 +64,7 @@ export default function AdvisorChat({ career }: { career: string | null }) {
         {busy && <div className="muted animate-pulse">Searching the library and thinking…</div>}
         <div ref={end} />
       </div>
-      {err && <p className="mt-2 text-sm text-red-600">{err}</p>}
+      {err && <p className="mt-2 text-sm text-red-300">{err}</p>}
       <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); send(input); }}>
         <input className="input" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your question…" maxLength={1000} />
         <button className="btn" disabled={busy || !input.trim()}>Send</button>

@@ -2,7 +2,7 @@ export const EMBED_DIM = 768;
 export const LOCAL_EMBED_MODEL = "local-hash-v1";
 
 export const config = {
-  appName: process.env.NEXT_PUBLIC_APP_NAME || "LaunchPad",
+  appName: process.env.NEXT_PUBLIC_APP_NAME || "Kuch karlo!",
   databaseUrl: process.env.DATABASE_URL || "",
   geminiKey: process.env.GEMINI_API_KEY || "",
   geminiModel: process.env.GEMINI_MODEL || "gemini-flash-latest",

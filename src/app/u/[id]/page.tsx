@@ -24,7 +24,7 @@ export default async function PublicPortfolio({ params }: { params: Promise<{ id
       {items.map((i, n) => (
         <div key={n} className="card">
           <div className="text-xs uppercase text-slate-500">{i.kind}{i.achieved_on ? ` · ${i.achieved_on}` : ""}</div>
-          <h2 className="font-semibold">{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-brand-600">{i.title} ↗</a> : i.title}</h2>
+          <h2 className="font-semibold">{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-brand-300">{i.title} ↗</a> : i.title}</h2>
           {i.description && <p className="mt-1 text-sm text-slate-600">{i.description}</p>}
         </div>
       ))}

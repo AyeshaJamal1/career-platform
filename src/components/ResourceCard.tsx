@@ -15,10 +15,10 @@ export default function ResourceCard({ r, saved, loggedIn }: { r: Res; saved?: "
       <div className="flex flex-wrap gap-1.5">
         <span className="chip bg-brand-50 text-brand-700">{r.type}</span>
         <span className="chip">{r.level}</span>
-        <span className={`chip ${r.is_free ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{r.is_free ? "Free" : "Paid / partly paid"}</span>
+        <span className={`chip ${r.is_free ? "bg-emerald-950/50 text-emerald-300" : "bg-amber-950/50 text-amber-300"}`}>{r.is_free ? "Free" : "Paid / partly paid"}</span>
         {r.score != null && <span className="chip" title="Semantic similarity to your search">match {(r.score * 100).toFixed(0)}%</span>}
       </div>
-      <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-2 font-semibold hover:text-brand-600">{r.title} ↗</a>
+      <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-2 font-semibold hover:text-brand-300">{r.title} ↗</a>
       <div className="text-xs text-slate-500">{r.provider}{r.career ? ` · ${r.career}` : ""}</div>
       <p className="mt-2 flex-1 text-sm text-slate-600">{r.description}</p>
       {loggedIn && (

@@ -50,7 +50,7 @@ export default async function Insights({ searchParams }: { searchParams: Promise
           <ul className="divide-y divide-slate-100 text-sm">
             {postings.map((p) => (
               <li key={p.id} className="flex flex-wrap justify-between gap-2 py-2">
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-brand-600">{p.title} ↗</a>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-brand-300">{p.title} ↗</a>
                 <span className="text-slate-500">{p.company} · {p.location} · <span className="chip">{p.source}</span></span>
               </li>
             ))}

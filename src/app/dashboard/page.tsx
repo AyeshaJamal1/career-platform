@@ -37,14 +37,14 @@ export default async function Dashboard() {
           {!profile.career ? <p className="muted">Pick a career goal first.</p> : next.length ? (
             <ol className="space-y-2">{next.map((s) => <li key={s.title} className="rounded-xl bg-slate-50 p-3"><div className="text-xs font-semibold uppercase text-brand-700">{s.stage}</div><div className="font-medium">{s.title}</div></li>)}</ol>
           ) : <p>🎉 You've completed the whole roadmap!</p>}
-          {profile.career && <Link href={`/careers/${profile.career.slug}#roadmap`} className="mt-3 inline-block text-sm font-medium text-brand-600">Open full roadmap →</Link>}
+          {profile.career && <Link href={`/careers/${profile.career.slug}#roadmap`} className="mt-3 inline-block text-sm font-medium text-brand-300">Open full roadmap →</Link>}
         </section>
         <section className="card">
           <h2 className="h2 mb-3">Skills employers want that you haven't added yet</h2>
           {cmp ? (
             <>
-              <div className="flex flex-wrap gap-1.5">{cmp.missing.slice(0, 10).map((m) => <span key={m.skill} className="chip bg-amber-50 text-amber-800">{m.skill}{demand?.basis === "job-postings" ? ` · ${m.share}%` : ""}</span>)}</div>
-              {cmp.matched.length > 0 && <><div className="mt-4 text-sm font-medium">You already have</div><div className="mt-1 flex flex-wrap gap-1.5">{cmp.matched.map((m) => <span key={m.skill} className="chip bg-emerald-50 text-emerald-700">✓ {m.skill}</span>)}</div></>}
+              <div className="flex flex-wrap gap-1.5">{cmp.missing.slice(0, 10).map((m) => <span key={m.skill} className="chip bg-amber-950/50 text-amber-300">{m.skill}{demand?.basis === "job-postings" ? ` · ${m.share}%` : ""}</span>)}</div>
+              {cmp.matched.length > 0 && <><div className="mt-4 text-sm font-medium">You already have</div><div className="mt-1 flex flex-wrap gap-1.5">{cmp.matched.map((m) => <span key={m.skill} className="chip bg-emerald-950/50 text-emerald-300">✓ {m.skill}</span>)}</div></>}
               <p className="mt-3 text-xs text-slate-500">Skills come from your profile, completed roadmap steps and portfolio items.</p>
             </>
           ) : <p className="muted">Pick a career goal first.</p>}
@@ -55,8 +55,8 @@ export default async function Dashboard() {
         </section>
         <section className="card">
           <h2 className="h2 mb-3">Saved resources</h2>
-          {saved.length ? <ul className="space-y-2 text-sm">{saved.map((s) => <li key={s.url} className="flex justify-between gap-2"><a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600">{s.title} ↗</a><span className="chip">{s.status}</span></li>)}</ul>
-            : <p className="muted">Save resources from the <Link href="/resources" className="text-brand-600">library</Link> to see them here.</p>}
+          {saved.length ? <ul className="space-y-2 text-sm">{saved.map((s) => <li key={s.url} className="flex justify-between gap-2"><a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-300">{s.title} ↗</a><span className="chip">{s.status}</span></li>)}</ul>
+            : <p className="muted">Save resources from the <Link href="/resources" className="text-brand-300">library</Link> to see them here.</p>}
         </section>
       </div>
     </div>

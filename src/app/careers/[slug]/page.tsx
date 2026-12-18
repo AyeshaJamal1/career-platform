@@ -42,7 +42,7 @@ export default async function CareerPage({ params }: { params: Promise<{ slug: s
           <h2 className="h2">What employers ask for</h2>
           <p className="muted mb-4">{demand.total ? `From ${demand.total} recent job postings analysed by AI.` : "The industry tracker hasn't analysed postings for this field yet."}</p>
           <BarList items={demand.skills.map((s) => ({ label: s.name, value: s.share, hint: `${Math.round(s.share * 100)}%` }))} max={1} />
-          <Link href={`/insights?career=${c.slug}`} className="mt-4 inline-block text-sm font-medium text-brand-600">Full industry breakdown →</Link>
+          <Link href={`/insights?career=${c.slug}`} className="mt-4 inline-block text-sm font-medium text-brand-300">Full industry breakdown →</Link>
         </section>
       </div>
       <section>

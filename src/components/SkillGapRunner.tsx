@@ -10,11 +10,11 @@ export default function SkillGapRunner({ hasCareer }: { hasCareer: boolean }) {
     setBusy(true); setErr("");
     try { setR(await api("/api/agent/skill-gap", { method: "POST" })); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   }
-  if (!hasCareer) return <div className="card">Choose a career goal on your <a href="/dashboard" className="text-brand-600">dashboard</a> first.</div>;
+  if (!hasCareer) return <div className="card">Choose a career goal on your <a href="/dashboard" className="text-brand-300">dashboard</a> first.</div>;
   return (
     <div className="space-y-4">
       <button className="btn px-6 py-3" onClick={run} disabled={busy}>{busy ? "The agent is working…" : r ? "Run again" : "Run my skill-gap analysis"}</button>
-      {err && <p className="text-sm text-red-600">{err}</p>}
+      {err && <p className="text-sm text-red-300">{err}</p>}
       {r && (
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="card lg:col-span-2 space-y-4">
@@ -23,11 +23,11 @@ export default function SkillGapRunner({ hasCareer }: { hasCareer: boolean }) {
               <div><div className="font-semibold">Readiness score</div><p className="text-sm text-slate-600">{r.summary}</p>
                 <p className="mt-1 text-xs text-slate-400">Skill coverage {r.coverage}% · based on {r.basis === "job-postings" ? `${r.postings_analysed} job postings` : "roadmap skills"}</p></div>
             </div>
-            {r.strengths?.length > 0 && <div><h3 className="font-semibold">Strengths</h3><div className="mt-1 flex flex-wrap gap-1.5">{r.strengths.map((s: string) => <span key={s} className="chip bg-emerald-50 text-emerald-700">✓ {s}</span>)}</div></div>}
+            {r.strengths?.length > 0 && <div><h3 className="font-semibold">Strengths</h3><div className="mt-1 flex flex-wrap gap-1.5">{r.strengths.map((s: string) => <span key={s} className="chip bg-emerald-950/50 text-emerald-300">✓ {s}</span>)}</div></div>}
             <div>
               <h3 className="font-semibold">Biggest gaps</h3>
               <ul className="mt-2 space-y-2">{r.gaps.map((g: any) => (
-                <li key={g.skill} className="rounded-xl bg-amber-50 p-3 text-sm">
+                <li key={g.skill} className="rounded-xl bg-amber-950/50 p-3 text-sm">
                   <div className="font-medium">{g.skill}{g.demand_pct != null && r.basis === "job-postings" ? <span className="ml-2 chip">{g.demand_pct}% of postings</span> : null}</div>
                   <div className="text-slate-600">{g.why}</div>
                   {g.resource && <a href={g.resource.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-brand-700 underline">📚 {g.resource.title}</a>}

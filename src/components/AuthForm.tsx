@@ -42,14 +42,14 @@ export default function AuthForm({ mode, next }: { mode: "login" | "signup"; nex
           </div>
           <label className="flex items-start gap-2 text-sm text-slate-600">
             <input type="checkbox" name="agree" className="mt-1" required />
-            <span>I agree to the <Link href="/privacy" className="text-brand-600 underline" target="_blank">privacy policy & terms</Link>. If I'm under 18, a parent or guardian knows I'm using this site.</span>
+            <span>I agree to the <Link href="/privacy" className="text-brand-300 underline" target="_blank">privacy policy & terms</Link>. If I'm under 18, a parent or guardian knows I'm using this site.</span>
           </label>
         </>
       )}
-      {err && <p className="rounded-lg bg-red-50 p-2 text-sm text-red-700">{err}</p>}
+      {err && <p className="rounded-lg bg-red-950/50 p-2 text-sm text-red-300">{err}</p>}
       <button className="btn w-full" disabled={busy}>{busy ? "Please wait…" : mode === "login" ? "Log in" : "Create account"}</button>
       <p className="text-center text-sm text-slate-500">
-        {mode === "login" ? <>New here? <Link href="/signup" className="text-brand-600">Create an account</Link></> : <>Already have an account? <Link href="/login" className="text-brand-600">Log in</Link></>}
+        {mode === "login" ? <>New here? <Link href="/signup" className="text-brand-300">Create an account</Link></> : <>Already have an account? <Link href="/login" className="text-brand-300">Log in</Link></>}
       </p>
     </form>
   );

@@ -41,7 +41,7 @@ export default function PortfolioManager({ initial }: { initial: Item[] }) {
         <div><label className="label">Link (GitHub, certificate, demo)</label><input className="input" type="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} /></div>
         <div><label className="label">Skills used (comma-separated)</label><input className="input" value={form.skills} onChange={(e) => setForm({ ...form, skills: e.target.value })} placeholder="Python, SQL" /></div>
         <div><label className="label">Date</label><input className="input" type="date" value={form.achievedOn} onChange={(e) => setForm({ ...form, achievedOn: e.target.value })} /></div>
-        {err && <p className="text-sm text-red-600">{err}</p>}
+        {err && <p className="text-sm text-red-300">{err}</p>}
         <div className="flex gap-2"><button className="btn">{editing ? "Save changes" : "Add"}</button>{editing && <button type="button" className="btn-ghost" onClick={() => { setEditing(null); setForm(empty); }}>Cancel</button>}</div>
       </form>
       <div className="space-y-3 lg:col-span-2">
@@ -50,8 +50,8 @@ export default function PortfolioManager({ initial }: { initial: Item[] }) {
           <div key={i.id} className="card">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div><span className="chip">{KINDS[i.kind]}</span>{i.achieved_on && <span className="ml-2 text-xs text-slate-500">{i.achieved_on}</span>}
-                <h3 className="mt-1 font-semibold">{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600">{i.title} ↗</a> : i.title}</h3></div>
-              <div className="flex gap-2"><button className="btn-ghost px-3 py-1 text-xs" onClick={() => edit(i)}>Edit</button><button className="btn-ghost px-3 py-1 text-xs text-red-600" onClick={() => del(i.id)}>Delete</button></div>
+                <h3 className="mt-1 font-semibold">{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer" className="hover:text-brand-300">{i.title} ↗</a> : i.title}</h3></div>
+              <div className="flex gap-2"><button className="btn-ghost px-3 py-1 text-xs" onClick={() => edit(i)}>Edit</button><button className="btn-ghost px-3 py-1 text-xs text-red-300" onClick={() => del(i.id)}>Delete</button></div>
             </div>
             {i.description && <p className="mt-2 text-sm text-slate-600">{i.description}</p>}
             <div className="mt-2 flex flex-wrap gap-1">{i.skills.map((s) => <span key={s} className="chip bg-brand-50 text-brand-700">{s}</span>)}</div>

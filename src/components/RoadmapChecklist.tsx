@@ -21,10 +21,10 @@ export default function RoadmapChecklist({ steps, initial, loggedIn }: { steps: 
       {loggedIn && (
         <div>
           <div className="mb-1 flex justify-between text-sm"><span className="font-medium">Your progress</span><span>{done}/{steps.length} done</span></div>
-          <div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-emerald-500 transition-all" style={{ width: `${(done / Math.max(1, steps.length)) * 100}%` }} /></div>
+          <div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-emerald-950/500 transition-all" style={{ width: `${(done / Math.max(1, steps.length)) * 100}%` }} /></div>
         </div>
       )}
-      {err && <p className="text-sm text-red-600">{err}</p>}
+      {err && <p className="text-sm text-red-300">{err}</p>}
       {stages.map((stage, si) => (
         <div key={stage}>
           <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand-700">Stage {si + 1}: {stage}</h3>
@@ -32,7 +32,7 @@ export default function RoadmapChecklist({ steps, initial, loggedIn }: { steps: 
             {steps.filter((s) => s.stage === stage).map((s) => {
               const st = status[s.id] ?? null;
               return (
-                <li key={s.id} className={`rounded-xl border p-3 ${st === "done" ? "border-emerald-200 bg-emerald-50" : st === "in_progress" ? "border-amber-200 bg-amber-50" : "border-slate-200 bg-white"}`}>
+                <li key={s.id} className={`rounded-xl border p-3 ${st === "done" ? "border-emerald-800/60 bg-emerald-950/50" : st === "in_progress" ? "border-amber-800/60 bg-amber-950/50" : "border-slate-200 bg-surface"}`}>
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="font-medium">{s.title}</div>

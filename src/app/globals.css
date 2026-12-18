@@ -1,23 +1,126 @@
 @import "tailwindcss";
 
+/* Kuch karlo! — dark theme built around deep wine-plum (#6B1D4F).
+   The slate scale is remapped to plum-tinted darks (50 = page) → lights (900 = brightest text),
+   so every component reads correctly on the dark background. */
 @theme {
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dbe6fe;
-  --color-brand-500: #4f6ef7;
-  --color-brand-600: #3b55e6;
-  --color-brand-700: #2f43c4;
-  --color-ink: #10162f;
+  --color-brand-50: #2a1023;   /* tinted chip / highlight background */
+  --color-brand-100: #4a1a3c;  /* focus ring */
+  --color-brand-300: #e7a3cf;  /* links and accents on dark */
+  --color-brand-500: #b5488f;  /* bars, focus borders */
+  --color-brand-600: #6b1d4f;  /* primary: wine-plum */
+  --color-brand-700: #f0bfe0;  /* text on tinted chips */
+  --color-brand-hover: #87285f;
+  --color-surface: #160b13;
+  --color-ink: #f7edf3;
+
+  --color-slate-50: #0b0509;
+  --color-slate-100: #231420;
+  --color-slate-200: #34202e;
+  --color-slate-300: #4a3042;
+  --color-slate-400: #8c7484;
+  --color-slate-500: #a8949f;
+  --color-slate-600: #cbb8c4;
+  --color-slate-700: #e2d1db;
+  --color-slate-800: #efe3ea;
+  --color-slate-900: #f8f0f5;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-body { @apply bg-slate-50 text-ink antialiased; }
-.card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm; }
-.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50; }
-.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50; }
-.input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+html { color-scheme: dark; }
+body {
+  @apply text-ink antialiased;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(107, 29, 79, 0.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(107, 29, 79, 0.22), transparent 60%),
+    #0b0509;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+::selection { background: #6b1d4f; color: #fff; }
+
+.card { @apply rounded-2xl border border-slate-200 bg-surface/80 p-5 shadow-[0_0_0_1px_rgba(107,29,79,0.08),0_10px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-sm; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_-4px_rgba(181,72,143,0.55)] transition hover:bg-brand-hover hover:shadow-[0_0_24px_-2px_rgba(181,72,143,0.7)] disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-transparent px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-brand-500 hover:bg-slate-100 hover:text-white disabled:opacity-50; }
+.input { @apply w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
 .label { @apply mb-1 block text-sm font-medium text-slate-700; }
 .chip { @apply inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700; }
-.h1 { @apply text-3xl font-bold tracking-tight; }
-.h2 { @apply text-xl font-semibold tracking-tight; }
+.h1 { @apply text-3xl font-bold tracking-tight text-white; }
+.h2 { @apply text-xl font-semibold tracking-tight text-white; }
 .muted { @apply text-sm text-slate-500; }
-.prose-chat p { @apply mb-2; }
+.glow-text { text-shadow: 0 0 18px rgba(181, 72, 143, 0.65), 0 0 2px rgba(255, 255, 255, 0.4); }
+select option { background: #160b13; }
+
+/* ---------- Intro scene ---------- */
+.intro-scene {
+  position: relative;
+  width: min(92vw, calc(72vh * 1402 / 1122), 980px);
+  aspect-ratio: 1402 / 1122;
+  background: url("/intro.webp") center / 100% 100% no-repeat;
+  animation: breathe 6s ease-in-out infinite;
+  /* fade the picture's edges into the black page so no rectangle shows */
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+}
+.intro-scene::after { /* moving scanline */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(160, 32, 240, 0.08) 50%, transparent 100%);
+  background-size: 100% 18%;
+  background-repeat: no-repeat;
+  animation: scan 5s linear infinite;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.intro-screen {
+  position: absolute;
+  top: 17%;
+  left: 19.8%;
+  width: 60.2%;
+  height: 44.6%;
+  overflow: hidden;
+  background: #000;
+  container-type: size;
+  /* hide the animated digits where the person's head is, so the silhouette stays in front */
+  -webkit-mask-image: radial-gradient(ellipse 24% 41% at 50.2% 83%, transparent 97%, #000 100%);
+  mask-image: radial-gradient(ellipse 24% 41% at 50.2% 83%, transparent 97%, #000 100%);
+}
+.binary-stream { display: flex; flex-direction: column; animation: scrollDown 18s linear infinite; }
+.binary-row {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 4.6cqw;
+  line-height: 10.2cqh;
+  padding: 0 4cqw;
+}
+.binary-row span {
+  color: #a020f0;
+  text-shadow: 0 0 8px #8a00ff, 0 0 15px #a020f0;
+  animation: flicker var(--speed) infinite;
+  animation-delay: var(--delay);
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; color: #a020f0; }
+  25% { opacity: 0.3; }
+  45% { opacity: 0.9; color: #d000ff; }
+  60% { opacity: 0.15; }
+  80% { opacity: 1; color: #7200ff; }
+}
+@keyframes scrollDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+@keyframes breathe {
+  0%, 100% { filter: brightness(0.92) saturate(1); }
+  50% { filter: brightness(1.1) saturate(1.25); }
+}
+@keyframes scan { from { background-position: 0 -20%; } to { background-position: 0 120%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s ease-out both; }
+.rise-2 { animation: rise 0.9s 0.25s ease-out both; }
+.rise-3 { animation: rise 0.9s 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .binary-stream, .binary-row span, .intro-scene, .intro-scene::after, .rise, .rise-2, .rise-3 { animation: none; }
+}
